@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190914">
+<title>For Harshita 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #190914;
+  color: #fff0f5;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at center, #702744, #351326 48%, #190914 85%);
+}
+
+.tag {
+  color: #ffc0d5;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(40px, 10vw, 70px);
+  color: #ffd5e2;
+  text-shadow: 0 0 25px #ff4c89;
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  color: #f5c6d5;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 390px;
+}
+
+button {
+  border: 1px solid #ff9fbd;
+  background: linear-gradient(135deg, #d82f6d, #8c1748);
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+  margin-top: 24px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #d82f6d55;
+}
+
+.music-btn {
+  position: fixed;
+  top: 14px;
+  right: 12px;
+  z-index: 20;
+  margin: 0;
+  padding: 11px 15px;
+  font-size: 12px;
+}
+
+section {
+  padding: 65px 20px;
+  max-width: 720px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 28px;
+  color: #ffb6cb;
+  margin-bottom: 22px;
+}
+
+p {
+  color: #f4d5df;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.card {
+  background: #ffffff0b;
+  border: 1px solid #e879a34d;
+  padding: 28px 20px;
+  border-radius: 22px;
+  margin-top: 20px;
+  box-shadow: 0 10px 40px #00000035;
+}
+
+.date {
+  color: #ffabc5;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.signature {
+  color: #ffabc5;
+  margin-top: 25px;
+  font-size: 20px;
+}
+
+#mainContent {
+  display: none;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 7s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#timer {
+  font-size: 22px;
+  color: #ffc0d4;
+  line-height: 1.9;
+  margin: 15px 0;
+}
+
+.reveal {
+  display: none;
+  margin-top: 22px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  padding: 40px 15px;
+  color: #d99bad;
+  font-size: 13px;
+} 
+/* PASSWORD SCREEN */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle, #702744, #190914 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.lockCard {
+  width: 100%;
+  max-width: 380px;
+  padding: 35px 22px;
+  border: 1px solid #ff9fbd;
+  border-radius: 25px;
+  background: #ffffff0b;
+  box-shadow: 0 0 35px #d82f6d55;
+}
+
+.lockCard h2 {
+  margin: 18px 0;
+}
+
+.lockCard input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ff9fbd;
+  background: #301326;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  margin-top: 20px;
+  outline: none;
+}
+
+.lockCard button {
+  width: 100%;
+}
+
+#errorMessage {
+  color: #ff8eaa;
+  margin-top: 15px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body> 
+<div id="lockScreen">
+  <div class="lockCard">
+
+    <div style="font-size:45px">🔐</div>
+
+    <h2>Only For Harshita 💗</h2>
+
+    <p>
+      A little surprise is waiting for you.
+      Enter the secret password to unlock it.
+    </p>
+
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="Enter Secret Password"
+      autocomplete="off"
+    >
+
+    <button onclick="unlockWebsite()">
+      Unlock My Surprise ❤️
+    </button>
+
+    <p id="errorMessage"></p>
+
+  </div>
+</div>
+
+<button class="music-btn" id="musicBtn"
+onclick="toggleMusic()">🎵 Play Music</button>
+
+<div class="hero">
+
+  <div class="tag">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
+
+  <h1>Hey Harshita 💗</h1>
+
+  <p class="subtitle">
+    Before this year begins, I have something
+    special to tell you...
+  </p>
+
+  <button onclick="openSurprise()">
+    Open Your Surprise ❤️
+  </button>
+
+  <p class="date">Made with love by Madhukar</p>
+
+</div>
+
+<div id="mainContent">
+
+<section>
+  <h2>✨ A New Beginning</h2>
+
+  <div class="card">
+    <p>
+      A new year means new dreams, new memories
+      and new reasons to smile.
+
+      But one thing I wish for is that you always
+      keep smiling, Harshita. 💞
+
+      May this year bring you happiness,
+      success and beautiful moments.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>💌 A Letter For You</h2>
+
+  <div class="card">
+    <p>
+      Dear Harshita,
+      <br><br>
+
+      Thank you for being a special part of my life.
+      I hope this new year brings you endless happiness.
+      <br><br>
+
+      You are the sweetest person I have ever met 💞
+      <br>
+      You made my day beautiful 💓
+      <br><br>
+
+      I hope we create many more beautiful memories
+      together. May your dreams come true and may
+      every day bring you a reason to smile.
+      <br><br>
+
+      No matter what the new year brings,
+      I wish you happiness, peace and success.
+    </p>
+
+    <div class="signature">
+      With love,<br>
+      Madhukar ❤️
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📅 Our Little Beginning</h2>
+
+  <div class="card">
+    <p>
+      Every beautiful story has a beginning.
+      Ours has a special date.
+    </p>
+
+    <h2 style="margin-top:22px">
+      22 September 2026 💗
+    </h2>
+
+    <p id="daysTogether"></p>
+  </div>
+</section>
+
+<section>
+  <h2>🎆 New Year Countdown</h2>
+
+  <div class="card">
+    <p>A new chapter is waiting...</p>
+
+    <div id="timer">Loading...</div>
+
+    <p>Until 2027 begins ❤️</p>
+  </div>
+</section>
+
+<section>
+  <h2>🎁 One Last Surprise</h2>
+
+  <div class="card">
+    <p>
+      Harshita, there's one more thing
+      I want you to know.
+    </p>
+
+    <button onclick="showMessage()">
+      Tap To Reveal 💝
+    </button>
+
+    <div class="reveal" id="secret">
+
+      <h2>You Are Special! 💗</h2>
+
+      <p>
+        Thank you for making ordinary moments
+        feel beautiful.
+
+        Here's to a year full of smiles,
+        dreams and unforgettable memories.
+        <br><br>
+
+        HAPPY NEW YEAR 2027! 🎆
+      </p>
+
+      <div class="signature">
+        — Madhukar ❤️
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  Made with ❤️ and a little bit of code.<br>
+  For Harshita, from Madhukar.
+</div>
+
+</div>
+
+<script>
+
+// CHANGE THIS TO YOUR OWN SECRET PASSWORD
+const SECRET_PASSWORD = "01/03";
+
+function unlockWebsite() {
+
+  const enteredPassword =
+    document.getElementById("passwordInput").value;
+
+  if (enteredPassword === SECRET_PASSWORD) {
+
+    document.getElementById("lockScreen").style.display = "none";
+
+  } else {
+
+    document.getElementById("errorMessage").innerText =
+      "Wrong password! Try again 💗";
+
+    document.getElementById("passwordInput").value = "";
+
+  }
+}
+
+// Allow Enter key
+document.getElementById("passwordInput")
+.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    unlockWebsite();
+  }
+
+});
+
+// Show surprise
+function openSurprise() {
+  document.getElementById("mainContent").style.display = "block";
+
+  document.getElementById("mainContent")
+    .scrollIntoView({ behavior: "smooth" });
+
+  startHearts();
+}
+
+// Floating hearts
+function startHearts() {
+  for (let i = 0; i < 18; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.innerHTML =
+        ["❤️", "💗", "💕", "💞"][
+          Math.floor(Math.random() * 4)
+        ];
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+      heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8500);
+
+    }, i * 150);
+
+  }
+}
+
+// Secret message
+function showMessage() {
+  document.getElementById("secret").style.display = "block";
+  startHearts();
+}
+
+// Countdown
+function updateCountdown() {
+
+  const target =
+    new Date("2027-01-01T00:00:00+05:30").getTime();
+
+  const distance = target - Date.now();
+
+  if (distance <= 0) {
+    document.getElementById("timer").innerHTML =
+      "Happy New Year 2027! 🎆";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor(
+    (distance % 86400000) / 3600000
+  );
+  const minutes = Math.floor(
+    (distance % 3600000) / 60000
+  );
+  const seconds = Math.floor(
+    (distance % 60000) / 1000
+  );
+
+  document.getElementById("timer").innerHTML =
+    days + " Days<br>" +
+    hours + " Hours<br>" +
+    minutes + " Minutes<br>" +
+    seconds + " Seconds";
+}
+
+// Days since beginning
+function updateDaysTogether() {
+
+  const start =
+    new Date("2026-09-22T00:00:00+05:30");
+
+  const now = new Date();
+
+  const days = Math.max(
+    0,
+    Math.floor((now - start) / 86400000)
+  );
+
+  document.getElementById("daysTogether").innerHTML =
+    days + " days since our special beginning 💞";
+}
+
+// Original soft instrumental using Web Audio
+let audioContext = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 698.46,
+  523.25, 659.25, 783.99, 1046.50,
+  880.00, 783.99, 659.25, 587.33
+];
+
+function playNote(frequency) {
+
+  if (!audioContext || !musicPlaying) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.045, audioContext.currentTime + 0.08
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audioContext.currentTime + 1.1
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 1.15);
+}
+
+function startMusic() {
+
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  audioContext.resume();
+
+  musicPlaying = true;
+
+  playNote(melody[noteIndex % melody.length]);
+  noteIndex++;
+
+  musicTimer = setInterval(() => {
+
+    if (!musicPlaying) return;
+
+    playNote(melody[noteIndex % melody.length]);
+    noteIndex++;
+
+  }, 650);
+
+  document.getElementById("musicBtn").innerHTML =
+    "⏸ Pause Music";
+}
+
+function stopMusic() {
+
+  musicPlaying = false;
+
+  clearInterval(musicTimer);
+
+  document.getElementById("musicBtn").innerHTML =
+    "🎵 Play Music";
+}
+
+function toggleMusic() {
+
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+
+}
+
+updateCountdown();
+updateDaysTogether();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
